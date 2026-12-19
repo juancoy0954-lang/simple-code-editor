@@ -1,0 +1,91 @@
+<title>Kodeku</title>
+<meta name="claude:search" content="Editor kode di browser untuk HP dan laptop, mirip Acode. Punya tab, penjelajah file, cari dan ganti, pratinjau HTML langsung dengan konsol, jalankan Python, rapikan kode dengan Prettier, impor dan ekspor ZIP. Juga disebut code editor, IDE mini, atau editor untuk Termux.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<div id="app">
+  <header class="top">
+    <button class="ib" id="btnMenu" aria-label="Buka penjelajah file"></button>
+    <button class="ttl" id="btnProj" aria-label="Ganti nama proyek"><span class="cap">KODEKU</span><span class="pn" id="projName">Proyek saya</span></button>
+    <span class="sp"></span>
+    <button class="ib" id="btnFind" aria-label="Cari dan ganti"></button>
+    <button class="run" id="btnRun" aria-label="Jalankan"></button>
+    <button class="ib" id="btnMore" aria-label="Menu lainnya"></button>
+  </header>
+
+  <div class="work" id="work">
+    <aside class="side" id="side" aria-label="Penjelajah file">
+      <div class="side-h">
+        <span>FILE</span><span class="sp"></span>
+        <button class="ib sm" id="tNewFile" aria-label="File baru"></button>
+        <button class="ib sm" id="tNewFolder" aria-label="Folder baru"></button>
+        <button class="ib sm" id="tUpload" aria-label="Impor file"></button>
+      </div>
+      <div class="tree" id="tree" role="tree"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="findbar" id="findbar" hidden>
+        <div class="fr">
+          <input class="in" id="fq" placeholder="Cari" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cari">
+          <button class="tg" id="fcs" aria-pressed="false" title="Bedakan huruf besar dan kecil">Aa</button>
+          <button class="tg" id="frx" aria-pressed="false" title="Pakai regex">.*</button>
+          <span class="cnt" id="fcnt"></span>
+          <button class="ib sm" id="fprev" aria-label="Sebelumnya"></button>
+          <button class="ib sm" id="fnext" aria-label="Berikutnya"></button>
+          <button class="ib sm" id="fclose" aria-label="Tutup pencarian"></button>
+        </div>
+        <div class="fr">
+          <input class="in" id="fr" placeholder="Ganti dengan" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ganti dengan">
+          <button class="btn sm" id="frep">Ganti</button>
+          <button class="btn sm" id="fall">Semua</button>
+        </div>
+      </div>
+
+      <div class="editor" id="editor">
+        <div class="gut" id="gut" aria-hidden="true"><div class="gin" id="gin"><div class="gcur" id="gcur"></div><pre id="gnum">1</pre></div></div>
+        <div class="layer" id="layer" aria-hidden="true"><div class="inner" id="inner"><div class="curline" id="curline"></div><pre class="fpre" id="fpre"></pre><pre class="cpre" id="cpre"></pre></div></div>
+        <div class="empty" id="empty" hidden>
+          <h2>Belum ada file yang terbuka</h2>
+          <p>Pilih file dari penjelajah, buat yang baru, atau impor dari perangkatmu.</p>
+          <div class="acts"><button class="btn pri" id="eNew">File baru</button><button class="btn" id="eImp">Impor</button></div>
+        </div>
+        <div class="imgv" id="imgv" hidden><img id="imgEl" alt=""><span id="imgName"></span></div>
+      </div>
+
+      <div class="keys" id="keys" aria-label="Tombol simbol"></div>
+      <div class="status" id="status"><span id="stPos">Ln 1, Kol 1</span><span id="stLang"></span><span class="sp"></span><span id="stSave">tersimpan</span></div>
+    </main>
+
+    <section class="pv" id="pv" hidden aria-label="Pratinjau">
+      <div class="pv-h">
+        <button class="ib sm" id="pvBack" aria-label="Kembali ke editor"></button>
+        <span class="pv-t" id="pvTitle">Pratinjau</span><span class="sp"></span>
+        <button class="ib sm" id="pvRefresh" aria-label="Muat ulang"></button>
+        <button class="btn sm" id="pvCons">Konsol<b id="pvBadge"></b></button>
+        <button class="ib sm" id="pvClose" aria-label="Tutup pratinjau"></button>
+      </div>
+      <div class="pv-body">
+        <iframe id="frame" title="Pratinjau" sandbox="allow-scripts"></iframe>
+        <div class="pv-note" id="pvNote" hidden></div>
+      </div>
+      <div class="cons" id="cons" hidden>
+        <div class="cons-h"><span>Konsol</span><button class="btn sm" id="consClear">Bersihkan</button></div>
+        <div class="cons-l" id="consLog"></div>
+        <form class="cons-i" id="consForm"><span aria-hidden="true">&rsaquo;</span><input class="in" id="consIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik ekspresi lalu Enter" aria-label="Masukan konsol"></form>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="sheet" hidden></div>
+<div id="dlg" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fileIn" multiple hidden>
+<script charset="utf-8" src="js/core.js"></script>
+<script charset="utf-8" src="js/highlight.js"></script>
+<script charset="utf-8" src="js/editor.js"></script>
+<script charset="utf-8" src="js/find.js"></script>
+<script charset="utf-8" src="js/preview.js"></script>
+<script charset="utf-8" src="js/files.js"></script>
+<script charset="utf-8" src="js/app.js"></script>
